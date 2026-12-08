@@ -1,6 +1,6 @@
 # Puissance 4 — Projet POO & Design Patterns
 
-**Binôme :** [marc steve ] & [kally]
+**Binôme :** Marc Steve & Kelly
 
 ## Présentation du jeu
 Jeu de Puissance 4 en ligne de commande opposant un joueur humain à un autre joueur ou à une intelligence artificielle. Le joueur peut annuler son dernier coup à tout moment et affronter différents niveaux de difficulté. L'architecture sépare strictement les règles du jeu de l'affichage terminal pour permettre les tests unitaires avec `pytest`.
@@ -71,6 +71,8 @@ classDiagram
     JoueurBot --> StrategieIA
     StrategieIA <|-- StrategieAleatoire
     StrategieIA <|-- StrategieMaline
+```
+
 ## Diagramme de séquence : jouer puis annuler un coup
 
 ```mermaid
@@ -93,4 +95,5 @@ sequenceDiagram
     cmd->>plateau: retirer_pion(3)
     plateau-->>cmd: 
     cmd-->>moteur: 
-    moteur-->>main:
+    moteur-->>main: 
+```
