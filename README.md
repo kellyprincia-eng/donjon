@@ -71,3 +71,26 @@ classDiagram
     JoueurBot --> StrategieIA
     StrategieIA <|-- StrategieAleatoire
     StrategieIA <|-- StrategieMaline
+## Diagramme de séquence : jouer puis annuler un coup
+
+```mermaid
+sequenceDiagram
+    participant main as main.py
+    participant moteur as moteur: MoteurJeu
+    participant cmd as cmd: CommandeCoup
+    participant plateau as plateau: Plateau
+
+    main->>moteur: jouer_coup(3, "X")
+    moteur->>cmd: CommandeCoup(plateau, 3, "X")
+    moteur->>cmd: executer()
+    cmd->>plateau: placer_pion(3, "X")
+    plateau-->>cmd: ligne = 5
+    cmd-->>moteur: 
+    moteur-->>main: 
+
+    main->>moteur: annuler_dernier_coup()
+    moteur->>cmd: annuler()
+    cmd->>plateau: retirer_pion(3)
+    plateau-->>cmd: 
+    cmd-->>moteur: 
+    moteur-->>main:
